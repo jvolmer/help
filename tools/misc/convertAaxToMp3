@@ -3,3 +3,9 @@
 
 # convert with https://github.com/KrumpetPirate/AAXtoMP3.git
 ./AAXtoMP3 --authcode <authocode> <file>
+
+
+ffmpeg -activation_bytes yourActivationBytes -i audiobook.aax -c copy audiobook.m4b [or mp3]
+#.m4b preserves chapters and remembers your last listened timestamp
+# copies also artwork, but not chapter names
+# https://audible-tools.kamsker.at/

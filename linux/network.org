@@ -62,10 +62,21 @@ that is received on <port>
 
 Make sure radio is on
 #+begin_src shell
-  nmcli r wifi on
+  nmcli radio wifi on
 #+end_src
 
 List available networks
 #+begin_src shell
-  nmcli d wifi list
+  nmcli dev wifi list
+#+end_src
+
+Connect
+#+begin_src shell
+  sudo nmcli --ask dev wifi connect <network-ssid>
+#+end_src
+Asks for password
+
+Show all connections (also ethernet)
+#+begin_src shell
+  nmcli connection show
 #+end_src

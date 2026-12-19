@@ -23,3 +23,9 @@ Convert picture to grey colors
 
 ** Screenshots
 use =spectacle=
+
+* Convert audio files
+From m4a to mp3 with a variable bitrate:
+#+begin_src shell
+ffmpeg -i show.m4a -c:a libmp3lame -q:a 8 output.mp3
+#+end_src

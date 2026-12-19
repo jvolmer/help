@@ -88,6 +88,12 @@ Unmount
   umount <device or mountpoint>
 #+end_src
 
+Create a fresh partition table and one partition
+#+begin_src shell
+sudo parted /dev/sdb --script mklabel msdos mkpart primary 1MiB 100%
+#+end_src
+An MBR (msdos) table is the most compatible choice for USB sticks.
+
 Write to drive (device must be unmounted)
 #+begin_src shell
   dd if=<file to write (or /dev/zero)> of=<path to usb (/dev/sd<?>)> [bs=<blocksize of read and write, e.g. 4M for ext4 filesystem>] && sync #sync to make sure to return only when finished OR
@@ -98,6 +104,13 @@ Formatting with ext4 file system (device must be unmounted)
 #+begin_src shell
   mkfs -t ext4 <device> # OR
   mkfs.ext4 <device>
+
+  mkfs.exfat -L MYUSB /dev/sdb1
+#+end_src
+
+Finish
+#+begin_src shell
+  sync
 #+end_src
 
 Resore USB drive
